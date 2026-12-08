@@ -13,24 +13,130 @@
 
   body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(135deg, #f3f1fa 0%, #eae6f7 100%);
+    background: radial-gradient(circle at top left, #241342, #120924 55%, #0a0514 100%);
     color: #2d2a3e;
     line-height: 1.6;
-    padding: 40px 20px;
+    padding: 45px 20px;
     min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
   }
 
+  /* Lapisan Background Interaktif (Lampu & Ikon Melayang) */
+  .bg-effects {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  /* Lampu berpendar utama yang mengikuti kursor */
+  .cursor-glow {
+    position: absolute;
+    width: 480px;
+    height: 480px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(167, 139, 250, 0.25) 0%, rgba(109, 40, 217, 0.08) 45%, transparent 70%);
+    transform: translate(-50%, -50%);
+    transition: left 0.15s ease-out, top 0.15s ease-out;
+    filter: blur(20px);
+  }
+
+  /* Lampu ambient otomatis di sudut layar */
+  .ambient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(75px);
+    animation: pulseGlow 7s ease-in-out infinite alternate;
+  }
+
+  .orb-1 {
+    width: 380px;
+    height: 380px;
+    background: rgba(139, 92, 246, 0.32);
+    top: -80px;
+    left: -60px;
+  }
+
+  .orb-2 {
+    width: 420px;
+    height: 420px;
+    background: rgba(192, 132, 252, 0.24);
+    bottom: -100px;
+    right: -80px;
+    animation-delay: 2.5s;
+  }
+
+  .orb-3 {
+    width: 260px;
+    height: 260px;
+    background: rgba(124, 58, 237, 0.28);
+    top: 45%;
+    left: 12%;
+    animation-delay: 4s;
+  }
+
+  @keyframes pulseGlow {
+    0% {
+      transform: scale(0.95) translate(0, 0);
+      opacity: 0.65;
+    }
+    100% {
+      transform: scale(1.15) translate(25px, -20px);
+      opacity: 1;
+    }
+  }
+
+  /* Ikon-ikon Melayang */
+  .floating-icon {
+    position: absolute;
+    font-size: 26px;
+    opacity: 0.22;
+    filter: drop-shadow(0 0 12px rgba(196, 181, 253, 0.7));
+    animation: floatUpDown 6s ease-in-out infinite;
+    user-select: none;
+  }
+
+  .icon-1 { top: 12%; left: 10%; font-size: 30px; animation-duration: 6.5s; }
+  .icon-2 { top: 22%; right: 12%; font-size: 28px; animation-duration: 7.5s; animation-delay: 1s; }
+  .icon-3 { top: 55%; left: 7%; font-size: 24px; animation-duration: 5.8s; animation-delay: 2s; }
+  .icon-4 { top: 68%; right: 9%; font-size: 32px; animation-duration: 8s; animation-delay: 0.5s; }
+  .icon-5 { top: 84%; left: 16%; font-size: 26px; animation-duration: 6.8s; animation-delay: 1.8s; }
+  .icon-6 { top: 10%; right: 26%; font-size: 22px; animation-duration: 7.2s; animation-delay: 3s; }
+  .icon-7 { top: 42%; right: 5%; font-size: 25px; animation-duration: 6.2s; animation-delay: 2.4s; }
+
+  @keyframes floatUpDown {
+    0%, 100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-22px) rotate(8deg);
+    }
+  }
+
+  /* Kartu Resume Utama (Glassmorphism lembut agar menyatu dengan lampu) */
   #paper {
+    position: relative;
+    z-index: 1;
     max-width: 780px;
     margin: 0 auto;
-    background: #ffffff;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(12px);
     padding: 40px;
-    border-radius: 14px;
-    border-top: 6px solid #5b21b6;
-    box-shadow: 0 10px 30px rgba(76, 29, 149, 0.08);
+    border-radius: 16px;
+    border: 1px solid rgba(221, 214, 254, 0.7);
+    border-top: 6px solid #7c3aed;
+    box-shadow: 0 18px 45px rgba(9, 4, 24, 0.55), 0 0 25px rgba(139, 92, 246, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
 
-  /* Header Profil (Foto di kiri, Info di kanan sejajar) */
+  #paper:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 55px rgba(9, 4, 24, 0.65), 0 0 35px rgba(167, 139, 250, 0.35);
+  }
+
+  /* Header Profil */
   .header-profile {
     display: flex;
     align-items: center;
@@ -46,8 +152,14 @@
     object-fit: cover;
     border-radius: 12px;
     flex-shrink: 0;
-    border: 3px solid #ddd6fe;
-    box-shadow: 0 4px 12px rgba(91, 33, 182, 0.12);
+    border: 3px solid #c4b5fd;
+    box-shadow: 0 6px 18px rgba(109, 40, 217, 0.22);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .portrait:hover {
+    transform: scale(1.04);
+    box-shadow: 0 10px 24px rgba(124, 58, 237, 0.38);
   }
 
   .self h1.name {
@@ -75,7 +187,13 @@
   .self ul li {
     font-size: 14px;
     color: #4b4663;
-    margin-bottom: 5px;
+    margin-bottom: 6px;
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  .self ul li:hover {
+    transform: translateX(5px);
+    color: #5b21b6;
   }
 
   .self ul li a {
@@ -111,8 +229,16 @@
 
   .content {
     margin-bottom: 14px;
-    padding-left: 14px;
-    border-left: 3px solid #c4b5fd;
+    padding: 8px 14px;
+    border-left: 3px solid #a78bfa;
+    border-radius: 0 8px 8px 0;
+    transition: background-color 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  .content:hover {
+    background-color: #f5f3ff;
+    border-left-color: #6d28d9;
+    transform: translateX(6px);
   }
 
   .content h3 {
@@ -128,20 +254,28 @@
   }
 
   #message {
+    position: relative;
+    z-index: 1;
     text-align: center;
-    margin-top: 24px;
+    margin-top: 26px;
   }
 
   #top-link {
+    display: inline-block;
     font-size: 13px;
-    color: #6d28d9;
+    color: #ddd6fe;
+    background: rgba(124, 58, 237, 0.25);
+    border: 1px solid rgba(196, 181, 253, 0.4);
+    padding: 6px 16px;
+    border-radius: 20px;
     text-decoration: none;
-    font-weight: 500;
+    transition: all 0.25s ease;
   }
 
   #top-link:hover {
-    color: #4c1d95;
-    text-decoration: underline;
+    background: #7c3aed;
+    color: #ffffff;
+    box-shadow: 0 0 15px rgba(167, 139, 250, 0.6);
   }
 
   /* Responsif untuk layar HP */
@@ -150,10 +284,29 @@
       flex-direction: column;
       text-align: center;
     }
+    .self ul li:hover {
+      transform: none;
+    }
   }
 </style>
 </head>
 <body id="top">
+
+<!-- Efek Lampu & Ikon Melayang di Background -->
+<div class="bg-effects">
+  <div class="cursor-glow" id="cursorGlow"></div>
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="ambient-orb orb-3"></div>
+
+  <span class="floating-icon icon-1">💻</span>
+  <span class="floating-icon icon-2">✨</span>
+  <span class="floating-icon icon-3">🎓</span>
+  <span class="floating-icon icon-4">🚀</span>
+  <span class="floating-icon icon-5">💡</span>
+  <span class="floating-icon icon-6">🔮</span>
+  <span class="floating-icon icon-7">📊</span>
+</div>
 
 <div id="paper">
   <!-- Bagian Foto & Identitas -->
@@ -196,7 +349,16 @@
   </div>
 </div>
 
-<div id="message"><a href="#top" id="top-link">Go to Top</a></div>
+<div id="message"><a href="#top" id="top-link">↑ Go to Top</a></div>
+
+<script>
+  // Efek lampu berpendar mengikuti gerakan kursor
+  const cursorGlow = document.getElementById('cursorGlow');
+  document.addEventListener('mousemove', (e) => {
+    cursorGlow.style.left = e.clientX + 'px';
+    cursorGlow.style.top = e.clientY + 'px';
+  });
+</script>
 
 </body>
 </html>
