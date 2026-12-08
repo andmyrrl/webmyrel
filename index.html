@@ -1,108 +1,192 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
+<!DOCTYPE html>
+<html lang="id">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Resume - Andi Anausheh Myerella Patialangi</title>
-<link rel="stylesheet" type="text/css" href="css/style.css" />
-<style type="text/css">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f6f9;
+    color: #333;
+    line-height: 1.6;
+    padding: 40px 20px;
+  }
+
+  #paper {
+    max-width: 780px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Header Profil (Foto di kiri, Info di kanan sejajar) */
+  .header-profile {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding-bottom: 28px;
+    border-bottom: 2px solid #eef1f5;
+    margin-bottom: 28px;
+  }
+
   .portrait {
-    width: 140px !important;
-    height: 180px !important;
+    width: 140px;
+    height: 175px;
     object-fit: cover;
-    border-radius: 8px;
-    float: left;
-    margin-right: 25px;
-    margin-bottom: 15px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    border: 2px solid #e2e8f0;
   }
-  .entry {
-    overflow: hidden;
+
+  .self h1.name {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a202c;
+    margin-bottom: 6px;
+    line-height: 1.3;
   }
+
+  .self h1.name span {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #2b6cb0;
+    margin-top: 4px;
+  }
+
   .self ul {
-    list-style: none !important;
-    padding-left: 0 !important;
-    margin-left: 0 !important;
+    list-style: none;
+    margin-top: 12px;
   }
+
   .self ul li {
-    list-style: none !important;
-    list-style-type: none !important;
-    margin-left: 0 !important;
-    padding-left: 0 !important;
-    text-indent: 0 !important;
+    font-size: 14px;
+    color: #4a5568;
+    margin-bottom: 5px;
   }
+
   .self ul li a {
+    color: #2b6cb0;
     text-decoration: none;
-    color: inherit;
   }
+
   .self ul li a:hover {
     text-decoration: underline;
   }
+
+  /* Bagian Konten (Objective & Education) */
+  .entry {
+    margin-bottom: 26px;
+  }
+
+  .entry h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #2b6cb0;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+  }
+
+  .entry p {
+    font-size: 15px;
+    color: #2d3748;
+  }
+
+  .content {
+    margin-bottom: 14px;
+  }
+
+  .content h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #718096;
+  }
+
+  .content p {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a202c;
+  }
+
+  #message {
+    text-align: center;
+    margin-top: 24px;
+  }
+
+  #top-link {
+    font-size: 13px;
+    color: #718096;
+    text-decoration: none;
+  }
+
+  #top-link:hover {
+    color: #2b6cb0;
+  }
+
+  /* Responsif untuk layar HP */
+  @media (max-width: 600px) {
+    .header-profile {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
 </style>
 </head>
-<body>
-<div class="cloud cloud-a"></div>
-<div class="cloud cloud-b"></div>
-<div class="cloud cloud-c"></div>
-<!-- Begin Wrapper -->
-<div id="wrapper">
-  <div class="wrapper-top"></div>
-  <div class="wrapper-mid">
-    <!-- Begin Paper -->
-    <div id="paper">
-      <div class="paper-top"></div>
-      <div id="paper-mid">
-        <div class="entry">
-          <!-- Begin Image -->
-          <img class="portrait" src="andmyrl.png" alt="Andi Anausheh Myerella Patialangi" />
-          <!-- End Image -->
-          <!-- Begin Personal Information -->
-          <div class="self">
-            <h1 class="name">ANDI ANAUSHEH MYERELLA PATIALANGI <br />
-              <span>NIM: 51025014 | SISTEM INFORMASI - STMIK KHARISMA MAKASSAR</span></h1>
-            <ul>
-              <li class="ad">Palopo, Sulawesi Selatan</li>
-              <li class="mail">andianaushehmyerella_26@kharisma.ac.id</li>
-              <li class="tel">+62 813 XXXX XXXX</li>
-              <li class="web"><a href="https://instagram.com/andmyrr_" target="_blank" rel="noopener noreferrer">instagram.com/andmyrr_</a></li>
-            </ul>
-          </div>
-          <!-- End Personal Information -->
-        </div>
-        <!-- Begin 1st Row -->
-        <div class="entry">
-          <h2>OBJECTIVE</h2>
-          <p>Seorang Mahasiswa Beasiswa KIP di STMIK Kharisma.</p>
-        </div>
-        <!-- End 1st Row -->
-        <!-- Begin 2nd Row -->
-        <div class="entry">
-          <h2>EDUCATION</h2>
-          <div class="content">
-            <h3>2013 - 2019</h3>
-            <p>SDN 28 Balla<br />
-              <em></em></p>
-          </div>
-          <div class="content">
-            <h3>2019 - 2022</h3>
-            <p>UPT SPF SMPN 48 Makassar<br />
-              <em></em></p>
-          </div>
-          <div class="content">
-            <h3>2022 - 2025</h3>
-            <p>SMAN 7 LUWU<br />
-              <em></em></p>
-          </div>
-        </div>
-        <!-- End 2nd Row -->
-      </div>
-      <div class="clear"></div>
-      <div class="paper-bottom"></div>
+<body id="top">
+
+<div id="paper">
+  <!-- Bagian Foto & Identitas -->
+  <div class="header-profile">
+    <img class="portrait" src="andmyrl.png" alt="Andi Anausheh Myerella Patialangi" />
+    <div class="self">
+      <h1 class="name">ANDI ANAUSHEH MYERELLA PATIALANGI
+        <span>NIM: 51025014 | SISTEM INFORMASI - STMIK KHARISMA MAKASSAR</span>
+      </h1>
+      <ul>
+        <li>📍 Palopo, Sulawesi Selatan</li>
+        <li>✉️ andianaushehmyerella_26@kharisma.ac.id</li>
+        <li>📞 +62 813 XXXX XXXX</li>
+        <li>📷 <a href="https://instagram.com/andmyrr_" target="_blank" rel="noopener noreferrer">instagram.com/andmyrr_</a></li>
+      </ul>
     </div>
-    <!-- End Paper -->
   </div>
-  <div class="wrapper-bottom"></div>
+
+  <!-- Objective -->
+  <div class="entry">
+    <h2>OBJECTIVE</h2>
+    <p>Seorang Mahasiswa Beasiswa KIP di STMIK Kharisma.</p>
+  </div>
+
+  <!-- Education -->
+  <div class="entry">
+    <h2>EDUCATION</h2>
+    <div class="content">
+      <h3>2013 - 2019</h3>
+      <p>SDN 28 Balla</p>
+    </div>
+    <div class="content">
+      <h3>2019 - 2022</h3>
+      <p>UPT SPF SMPN 48 Makassar</p>
+    </div>
+    <div class="content">
+      <h3>2022 - 2025</h3>
+      <p>SMAN 7 LUWU</p>
+    </div>
+  </div>
 </div>
+
 <div id="message"><a href="#top" id="top-link">Go to Top</a></div>
-<!-- End Wrapper -->
-<script type="text/javascript" src="js/script.js"></script>
+
 </body>
 </html>
